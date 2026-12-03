@@ -74,7 +74,7 @@ class ShelfScreen(sealedActivity: SealedLightActivity) :
     }
 
     private fun newTape() {
-        navigateTo({ TextEditScreen(it, "New tape", "", "CREATE") }) { name ->
+        editLine("New tape", "", "CREATE") { name ->
             if (name.isNotBlank()) viewModel.create(name) { open(it) }
         }
     }

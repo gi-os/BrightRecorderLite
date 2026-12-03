@@ -80,7 +80,7 @@ class ClipScreen(
                         } else {
                             listOf(
                                 LightBarButton.Text("RENAME", onClick = {
-                                    navigateTo({ TextEditScreen(it, "Name this moment", c.place) }) { name ->
+                                    editLine("Name this moment", c.place) { name ->
                                         if (name.isNotBlank()) {
                                             val renamed = Library.rename(dir, c, name)
                                             if (renamed != null) clip = renamed else error = "Could not rename it"
