@@ -25,6 +25,7 @@ import com.thelightphone.sdk.audio.LightAudioRecorder
 import com.thelightphone.sdk.audio.LightAudioSource
 import com.thelightphone.sdk.audio.LightAudioUsage
 import com.thelightphone.sdk.audio.LightMediaMetadata
+import com.thelightphone.sdk.audio.LightPlayerSpec
 import com.thelightphone.sdk.audio.MicSource
 import com.thelightphone.sdk.audio.NO_MEDIA_ITEM
 import com.thelightphone.sdk.audio.RecorderConfig
@@ -149,11 +150,11 @@ class DeckViewModel(
     }
 
     private fun openPlayer(): LightAudioPlayer = try {
-        audio.newPlayer(LightAudioUsage.Music, LightAudioPlayback.Detached)
+        audio.newPlayer(LightPlayerSpec(LightAudioUsage.Music, LightAudioPlayback.Detached))
     } catch (_: LightAudioException) {
-        audio.newPlayer(LightAudioUsage.Music)
+        audio.newPlayer(LightPlayerSpec(LightAudioUsage.Music))
     } catch (_: IllegalStateException) {
-        audio.newPlayer(LightAudioUsage.Music)
+        audio.newPlayer(LightPlayerSpec(LightAudioUsage.Music))
     }
 
     override fun onScreenShow(screen: SimpleLightScreen<Unit>) {
