@@ -87,7 +87,7 @@ class TapeOptionsScreen(
                     val buttons = buildList {
                         add(
                             LightBarButton.Text("RENAME", onClick = {
-                                navigateTo({ TextEditScreen(it, "Name this tape", t.name) }) { name ->
+                                editLine("Name this tape", t.name) { name ->
                                     if (name.isNotBlank()) {
                                         val renamed = Tapes.rename(root, t, name)
                                         if (renamed != null) {
